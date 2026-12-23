@@ -1,0 +1,36 @@
+JSP-001012 / Erdős Problem #1207 — Lean 4 Formalization
+
+Copyright 2026 Qin Zhao (Drag0ndddd1118)
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Mathematical reference:
+- Sungchul Lee, Cosmin Pohoata, and Daniel G. Zhu,
+  "The Minkowski grid has robustly many repeated distances",
+  arXiv:2607.05374 (2026).
+
+Third-party attributions:
+
+1. SawinTotallyRealTowers (Nyll)
+   Source: https://github.com/n-yamaguchi-0729/SawinTotallyRealTowers
+   Pinned commit: 0301b51ee19870f9d9483bae163d847049eda631
+   Author: Naganori Yamaguchi (assisted by OpenAI Codex)
+   License: Apache License, Version 2.0
+   Used as a Lake dependency to supply the unbounded-degree totally real number
+   field tower with uniformly bounded root discriminant (≤ 255255) and infinitely
+   many completely split primes ≡ 1 (mod 4)
+   (`ClassFieldTower.Sawin.exists_sawinInfinite_totallyReal_split_field`).
+
+2. FormalConjectures/ErdosProblems/1207.lean & FormalConjecturesForMathlib
+   Source: https://github.com/google-deepmind/formal-conjectures
+   Authors: The Formal Conjectures Authors
+   License: Apache License, Version 2.0
+   Definitions `Set.Triplewise`, `IsIsosceles`, `Set.IsIsoscelesFree`, and `Erdos1207.P`
+   and the main theorem statement `Erdos1207.erdos_1207` match FormalConjectures verbatim.
+
+MathDB standalone self-contained packaging note (2026-12-23):
+- The exact 1,748-module transitive import closure of `Nyll.SawinTotallyRealTowers.SawinTotallyRealTower`
+  from `SawinTotallyRealTowers` (commit `0301b51ee19870f9d9483bae163d847049eda631`, Apache-2.0 License,
+  Copyright 2026 Naganori Yamaguchi) is vendored under `Nyll/` so that `mathlib` is the sole external
+  Lake dependency, with the 4 `opaque` helper declarations in `FinitePadicAuxiliaryField.lean` converted
+  to `private theorem` / `@[irreducible] def` and 4 `Lean.Elab.Tactic.*` imports replaced by
+  `Mathlib.Tactic.Basic`.
