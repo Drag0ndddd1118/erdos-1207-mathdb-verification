@@ -4,6 +4,7 @@ import ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.CyclotomicUnramifiedL
 import ClassFieldTheory.AlgebraicNumberTheory.Idele.Extension.OnePlaceBaseNorm
 
 set_option autoImplicit false
+set_option linter.style.haveILetI false
 
 /-!
 # The finite p-adic auxiliary field
@@ -1006,7 +1007,7 @@ private theorem globalNormResidueMonoidHomOfEmbedding_norm_restriction_apply
 /-- The auxiliary-field construction produces a lower local unit
 whose chosen local Artin value and global norm-residue value are both
 the finite quotient coordinate of the distinguished lift. -/
-@[irreducible] noncomputable def numberFieldTowerFinitePadicAuxiliaryLocalGlobalRepresentative
+private theorem exists_numberFieldTowerFinitePadicAuxiliaryLocalGlobalRepresentative
     (v : HeightOneSpectrum (𝓞 K))
     (p : Nat.Primes)
     (τ : (numberFieldTowerBaseSubgroup K L).toSubgroup)
@@ -1035,7 +1036,7 @@ the finite quotient coordinate of the distinguished lift. -/
               (numberFieldTowerTopSubgroup L)
               (numberFieldTowerTopSubgroup_le_baseSubgroup K L))
           p.1) :
-    {z : (v.adicCompletion K)ˣ //
+    ∃ z : (v.adicCompletion K)ˣ,
       chosenFinitePlaceArtinMonoidHom (K := K) (L := L) v z =
           numberFieldTowerExtensionQuotientEquivGaloisGroup K L
             (numberFieldTowerFiniteQuotientCoordinate
@@ -1044,7 +1045,7 @@ the finite quotient coordinate of the distinguished lift. -/
           (IdeleGroup.finitePlaceIdeleClass v z) =
           numberFieldTowerExtensionQuotientEquivGaloisGroup K L
             (numberFieldTowerFiniteQuotientCoordinate
-              (K := K) (L := L) τ)} := by
+              (K := K) (L := L) τ) := by
   let H :=
     numberFieldTowerFinitePadicAuxiliaryAbstractField
       (K := K) (L := L) p τ hτ
@@ -1255,6 +1256,50 @@ the finite quotient coordinate of the distinguished lift. -/
       _ = restriction σE := rfl
       _ = σK := hrestrict
   exact ⟨z, hlocal, hglobal⟩
+
+noncomputable def numberFieldTowerFinitePadicAuxiliaryLocalGlobalRepresentative
+    (v : HeightOneSpectrum (𝓞 K))
+    (p : Nat.Primes)
+    (τ : (numberFieldTowerBaseSubgroup K L).toSubgroup)
+    (hτ :
+      numberFieldTowerBaseSubgroupPadicCyclotomicDegree
+          (K := K) (L := L) p τ ≠ 1)
+    (hdecomposition :
+      letI : Algebra K (SeparableClosure ℚ) :=
+        numberFieldTowerSeparableClosureBaseAlgebra K L
+      (numberFieldTowerSeparableClosureEquivBaseSubgroup K L).symm τ ∈
+        absoluteValueDecompositionGroup K
+          (numberFieldTowerFinitePlaceExtensionToSeparableClosure
+            K L v (chosenFinitePlaceExtension (L := L) v)).1)
+    (n : ℕ) (hn : 0 < n)
+    (hdegree :
+      numberFieldTowerBaseSubgroupPadicCyclotomicDegree
+          (K := K) (L := L) p τ =
+        (Multiplicative.ofAdd (1 : ℤ_[p.1])) ^ n)
+    (hprimaryQuotient :
+      numberFieldTowerFiniteQuotientCoordinate
+          (K := K) (L := L) τ ∈
+        CommGroup.primaryComponent
+          ((numberFieldTowerBaseSubgroup K L).toSubgroup ⧸
+            extensionSubgroup
+              (numberFieldTowerBaseSubgroup K L)
+              (numberFieldTowerTopSubgroup L)
+              (numberFieldTowerTopSubgroup_le_baseSubgroup K L))
+          p.1) :
+    {z : (v.adicCompletion K)ˣ //
+      chosenFinitePlaceArtinMonoidHom (K := K) (L := L) v z =
+          numberFieldTowerExtensionQuotientEquivGaloisGroup K L
+            (numberFieldTowerFiniteQuotientCoordinate
+              (K := K) (L := L) τ) ∧
+      globalNormResidueMonoidHom K L
+          (IdeleGroup.finitePlaceIdeleClass v z) =
+          numberFieldTowerExtensionQuotientEquivGaloisGroup K L
+            (numberFieldTowerFiniteQuotientCoordinate
+              (K := K) (L := L) τ)} :=
+  ⟨(exists_numberFieldTowerFinitePadicAuxiliaryLocalGlobalRepresentative
+      (K := K) (L := L) v p τ hτ hdecomposition n hn hdegree hprimaryQuotient).choose,
+   (exists_numberFieldTowerFinitePadicAuxiliaryLocalGlobalRepresentative
+      (K := K) (L := L) v p τ hτ hdecomposition n hn hdegree hprimaryQuotient).choose_spec⟩
 
 
 /-- Every genuine finite-place decomposition automorphism has a
